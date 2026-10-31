@@ -12,7 +12,7 @@ raiz = fileparts(fileparts(mfilename('fullpath')));
 addpath(fullfile(raiz, 'fase1'), fullfile(raiz, 'fase2'));
 
 p = parametros_peaje();
-p.factor_b = 1.0;      % <-- coeficiente que el docente puede alterar
+p.factor_b = 1.0;      % <-- coeficiente que el usuario puede alterar
 c = 1;                 % 1 Auto, 2 Bus, 3 Camión
 q = p.cat(c);
 v0 = q.v0 * p.factor_v0; T = q.T * p.factor_T; a = q.a * p.factor_a; b = q.b * p.factor_b;

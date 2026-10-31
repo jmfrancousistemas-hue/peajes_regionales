@@ -1,5 +1,5 @@
 %% DEFENSA EN CALIENTE
-% El docente cambia UNA línea de la sección "Cambio del docente" y el equipo
+% El usuario cambia UNA línea de la sección "Cambio del usuario" y el equipo
 % ejecuta este script. Se comparan la corrida base y la modificada, y se
 % imprime hacia qué valor debe estabilizarse cada indicador según la teoría.
 
@@ -10,7 +10,7 @@ addpath(fullfile(raiz, 'fase1'), fullfile(raiz, 'fase2'));
 base = parametros_peaje();
 pm   = base;
 
-%% ===== Cambio del docente (edite UNA línea) =====
+%% ===== Cambio del usuario (edite UNA línea) =====
 pm.semilla  = 2026;     % otra semilla
 % pm.factor_b = 0.5;    % frenado más suave
 % pm.lambda   = 550;    % más tráfico
