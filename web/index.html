@@ -50,7 +50,7 @@ body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body);
 .panel h2 { font: 800 .8rem var(--display); text-transform: uppercase; letter-spacing: .09em; color: var(--muted); margin: 0 0 10px; }
 .panel h3 { font: 600 1rem var(--display); margin: 14px 0 6px; }
 
-.ctrl { display: grid; grid-template-columns: 1fr 86px; gap: 6px 10px; align-items: center; }
+.ctrl { display: grid; grid-template-columns: 1fr 100px; gap: 6px 10px; align-items: center; }
 .ctrl label { font-size: .86rem; color: var(--ink); }
 .ctrl .grupo { grid-column: 1 / -1; font: 600 .74rem var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-top: 8px; border-top: 1px solid var(--line); padding-top: 8px; }
 .ctrl .grupo:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
@@ -302,7 +302,9 @@ pre.codigo { font: .84rem/1.45 var(--mono); background: var(--bg); border: 1px s
 
   // ---------------- Lienzos ----------------
   function prep(cv) {
-    const r = window.devicePixelRatio || 1, w = cv.clientWidth, h = Number(cv.getAttribute('height'));
+    // La altura lógica se guarda en data-h: cv.height se reescala con devicePixelRatio
+    if (!cv.dataset.h) cv.dataset.h = cv.getAttribute('height');
+    const r = window.devicePixelRatio || 1, w = cv.clientWidth, h = Number(cv.dataset.h);
     if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); cv.style.height = h + 'px'; }
     const g = cv.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h);
     return [g, w, h];
@@ -310,7 +312,7 @@ pre.codigo { font: .84rem/1.45 var(--mono); background: var(--bg); border: 1px s
 
   function dibujarTramo() {
     const cv = $('cvTramo'); const nC = M.nCarriles;
-    cv.setAttribute('height', String(Math.max(90, 36 + nC * 16)));
+    cv.dataset.h = String(Math.max(90, 36 + nC * 16));
     const [g, w, h] = prep(cv);
     const izq = 46, der = 10, top = 18, alto = h - top - 20;
     const sx = (w - izq - der) / p.xSalida, carrilH = alto / nC;
@@ -339,7 +341,7 @@ pre.codigo { font: .84rem/1.45 var(--mono); background: var(--bg); border: 1px s
 
   function dibujarPlaza() {
     const cv = $('cvPlaza'); const nC = M.nCarriles;
-    cv.setAttribute('height', String(Math.max(150, 30 + nC * 38)));
+    cv.dataset.h = String(Math.max(150, 30 + nC * 38));
     const [g, w, h] = prep(cv);
     const x0 = p.L - 110, x1 = p.L + 40, izq = 46, der = 10, top = 8, alto = h - top - 22;
     const sx = (w - izq - der) / (x1 - x0), carrilH = alto / nC, X = m => izq + (m - x0) * sx;
